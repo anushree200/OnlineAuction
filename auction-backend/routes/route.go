@@ -1,22 +1,20 @@
-package main
+package routes
 
 import (
+	"auction-backend/controller"
 	"github.com/gin-gonic/gin"
-	".\controller"
 )
 
-
-func Setuproutes(router *gin.Engine){
-	auth:=router.Group("/auth")
+func SetupRoutes(r *gin.Engine) {
+	auth := r.Group("/auth")
 	{
-		auth.POST("/signup",controller.Signup)
-		auth.POST("/login",controller.Login)
+		auth.POST("/signup", controller.Signup)
+		auth.POST("/login", controller.Login)
 	}
 
-	//we will add middleware
-	router.GET("protected",func(c *gin.Context){
-		c.JSON(200,gin.H{
-			"data":"You are in protected route",
+	r.GET("/protected", func(c *gin.Context) {
+		c.JSON(200, gin.H{
+			"data": "You are in protected route",
 		})
 	})
 }
